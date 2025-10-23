@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MensWear - Single File E-commerce</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* === CSS (adapted from your index.css) === */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; line-height:1.6; color:#333; background:#f4f6f8; }
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+    /* Header */
+    .header { background:#2c3e50; color:white; padding:1rem 0; }
+    .header .container { display:flex; justify-content:space-between; align-items:center; }
+    .logo a { color:white; text-decoration:none; font-size:1.5rem; font-weight:700; }
+    .nav { display:flex; gap:1rem; align-items:center; }
+    .nav a, .nav button { color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:4px; background:none; border:none; cursor:pointer; }
+    .nav a:hover, .nav button:hover { background:#34495e; }
+    .auth-btn { background:#e74c3c; border:none; color:white; padding:0.5rem 1rem; border-radius:4px; cursor:pointer; }
+    .auth-btn:hover { background:#c0392b; }
+
+    /* Hero */
+    .hero { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:white; padding:4rem 0; text-align:center; margin-bottom:2rem; }
+    .hero h1 { font-size:2.6rem; margin-bottom:0.5rem; }
+    .cta-button { display:inline-block; background:#e74c3c; color:white; padding:1rem 2rem; text-decoration:none; border-radius:4px; margin-top:1rem; }
+    .cta-button:hover { background:#c0392b; }
+
+    /* Pages */
+    main { padding:2rem 0; min-height:60vh; }
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.25rem; margin-top:1rem; }
+    .product-card { background:white; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.08); overflow:hidden; transition:transform .2s; display:flex; flex-direction:column; }
+    .product-card:hover { transform:translateY(-6px); }
+    .product-image { width:100%; height:180px; display:flex; align-items:center; justify-content:center; background:#f8f9fa; }
+    .product-image img { max-width:100%; max-height:100%; object-fit:cover; }
+    .product-info { padding:15px; flex:1; display:flex; flex-direction:column; gap:8px; }
+    .product-info h3 { font-size:1.1rem; }
+    .price { font-weight:700; color:#e74c3c; }
+    .product-actions { display:flex; gap:8px; margin-top:auto; align-items:center; }
+    .add-to-cart-btn { flex:1; background:#27ae60; color:white; border:none; padding:0.6rem; border-radius:6px; cursor:pointer; }
+    .add-to-cart-btn:disabled { background:#bdc3c7; cursor:not-allowed; }
+    .wishlist-btn { background:none; border:1px solid #bdc3c7; padding:0.5rem; border-radius:6px; cursor:pointer; font-size:1.1rem; }
+    .wishlist-btn.in { border-color:#e74c3c; color:#e74c3c; }
+
+    /* Auth forms */
+    .auth-container { background:white; padding:2rem; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.08); width:100%; max-width:420px; margin:1rem auto; }
+    .form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
+    input[type="email"], input[type="password"], input[type="text"] { padding:0.75rem; border:1px solid #ddd; border-radius:6px; font-size:1rem; }
+    .auth-button { background:#3498db; color:white; border:none; padding:0.75rem; border-radius:6px; cursor:pointer; width:100%; }
+    .error { background:#e74c3c; color:white; padding:0.6rem; border-radius:6px; text-align:center; margin-bottom:10px; }
+
+    /* Dashboard */
+    .tabs { display:flex; gap:1rem; border-bottom:1px solid #ddd; margin-bottom:1rem; }
+    .tab { background:none; border:none; padding:0.6rem 1rem; cursor:pointer; border-bottom:3px solid transparent; }
+    .tab.active { color:#3498db; border-bottom-color:#3498db; }
+    .cart-item, .wishlist-item { display:flex; justify-content:space-between; align-items:center; padding:0.8rem; border:1px solid #eee; border-radius:6px; margin-bottom:8px; background:white; }
+    .remove-btn { background:#e74c3c; color:white; border:none; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer; }
+
+    /* Footer */
+    .footer { background:#34495e; color:white; text-align:center; padding:2rem 0; margin-top:2rem; }
+
+    /* Misc */
+    .empty { text-align:center; color:#7f8c8d; padding:2rem; background:white; border-radius:8px; }
+    .login-alert { background:#fff3cd; border:1px solid #ffeaa7; padding:1rem; border-radius:6px; color:#856404; margin-bottom:1rem; text-align:center; }
+
+    /* Responsive */
+    @media (max-width:640px) {
+      .header .container { flex-direction:column; gap:10px; align-items:flex-start; }
+      .nav { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo"><a href="#/">MensWear</a></div>
+      <nav class="nav" id="main-nav">
+        <!-- dynamic links injected by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container" id="app-root">
+    <!-- content injected by JS using simple hash routing -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 MensWear. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /***** Single-file app JS *****
+         - Simulated auth (login/signup) stored to localStorage
+         - cart & wishlist persist in localStorage
+         - Hash-based routing: #/, #/products, #/login, #/signup, #/dashboard
+         - Chart.js chart on dashboard
+    ********************************/
+
+    /* ---------- Data ---------- */
+    const PRODUCTS = [
+      { id: 1, name: "Classic White T-Shirt", price: 19.99, image: "https://via.placeholder.com/400x300?text=T-Shirt" },
+      { id: 2, name: "Smartwatch", price: 199.99, image: "https://via.placeholder.com/400x300?text=Smartwatch" },
+      { id: 3, name: "Jeans", price: 49.99, image: "https://via.placeholder.com/400x300?text=Jeans" },
+      { id: 4, name: "Formal Shirt", price: 39.99, image: "https://via.placeholder.com/400x300?text=Formal+Shirt" },
+      { id: 5, name: "Sports Shoes", price: 89.99, image: "https://via.placeholder.com/400x300?text=Shoes" },
+      { id: 6, name: "Winter Jacket", price: 129.99, image: "https://via.placeholder.com/400x300?text=Jacket" }
+    ];
+
+    /* ---------- Utilities ---------- */
+    const $ = (sel) => document.querySelector(sel);
+    const appRoot = $('#app-root');
+    const navRoot = $('#main-nav');
+
+    function saveLS(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+    function loadLS(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch(e){ return fallback; }
+    }
+
+    /* ---------- App State (persisted) ---------- */
+    let state = {
+      user: loadLS('user', null),
+      cart: loadLS('cart', []),
+      wishlist: loadLS('wishlist', [])
+    };
+
+    function setUser(u) { state.user = u; saveLS('user', u); renderNav(); route(); }
+    function setCart(cart) { state.cart = cart; saveLS('cart', cart); renderNav(); }
+    function setWishlist(wl) { state.wishlist = wl; saveLS('wishlist', wl); renderNav(); }
+
+    /* ---------- Auth ---------- */
+    function login(email, password) {
+      // simple simulated login
+      const user = { email, name: email.split('@')[0] };
+      setUser(user);
+      return true;
+    }
+    function signup(email, password) {
+      // in real app you'd call server; here we just create user
+      const user = { email, name: email.split('@')[0] };
+      setUser(user);
+      return true;
+    }
+    function logout() {
+      setUser(null);
+      setCart([]);
+      setWishlist([]);
+      localStorage.removeItem('user');
+      localStorage.removeItem('cart');
+      localStorage.removeItem('wishlist');
+      route();
+    }
+
+    /* ---------- Cart & Wishlist logic ---------- */
+    function addToCart(product) {
+      if (!state.user) { alert('Please login to add to cart'); return; }
+      // create unique cart item id
+      const item = {...product, cartItemId: Date.now() + Math.random().toString(36).slice(2,8)};
+      setCart([ ...state.cart, item ]);
+      toast('Added to cart');
+    }
+    function removeFromCart(cartItemId) {
+      const newCart = state.cart.filter(i => i.cartItemId !== cartItemId);
+      setCart(newCart);
+      route(); // refresh
+    }
+    function addToWishlist(product) {
+      if (!state.user) { alert('Please login to add to wishlist'); return; }
+      // avoid duplicates by product id
+      if (state.wishlist.some(i => i.id === product.id)) return;
+      const item = {...product, wishId: Date.now() + Math.random().toString(36).slice(2,6)};
+      setWishlist([ ...state.wishlist, item ]);
+      toast('Added to wishlist');
+    }
+    function removeFromWishlist(wishId) {
+      setWishlist(state.wishlist.filter(i => i.wishId !== wishId));
+      route();
+    }
+    function isInWishlist(productId) {
+      return state.wishlist.some(i => i.id === productId);
+    }
+
+    /* ---------- Tiny UI helpers ---------- */
+    function el(tag, attrs = {}, children = '') {
+      const element = document.createElement(tag);
+      for (const k in attrs) {
+        if (k === 'class') element.className = attrs[k];
+        else if (k.startsWith('on') && typeof attrs[k] === 'function') element.addEventListener(k.slice(2), attrs[k]);
+        else element.setAttribute(k, attrs[k]);
+      }
+      if (typeof children === 'string') element.innerHTML = children;
+      else if (Array.isArray(children)) children.forEach(c => element.appendChild(c));
+      else if (children instanceof Node) element.appendChild(children);
+      return element;
+    }
+
+    function toast(msg) {
+      // quick toast message
+      const t = el('div', { class:'toast' }, msg);
+      Object.assign(t.style, { position:'fixed', right:'20px', bottom:'20px', background:'#333', color:'#fff', padding:'10px 14px', borderRadius:'8px', zIndex:9999 });
+      document.body.appendChild(t);
+      setTimeout(()=> t.remove(), 1800);
+    }
+
+    /* ---------- Router & Render ---------- */
+    function renderNav() {
+      navRoot.innerHTML = '';
+      const links = [
+        { to:'#/', text:'Home' },
+        { to:'#/products', text:'Our Products' },
+      ];
+      links.forEach(l => {
+        const a = el('a', { href:l.to }, l.text);
+        navRoot.appendChild(a);
+      });
+
+      if (state.user) {
+        const dash = el('a', { href:'#/dashboard' }, `Dashboard (${state.cart.length})`);
+        navRoot.appendChild(dash);
+        const logoutBtn = el('button', { class:'auth-btn', onclick: () => { if(confirm('Logout?')) logout(); } }, 'Logout');
+        navRoot.appendChild(logoutBtn);
+      } else {
+        const login = el('a', { href:'#/login', class:'auth-btn' }, 'Login');
+        navRoot.appendChild(login);
+      }
+    }
+
+    function route() {
+      const hash = location.hash.replace('#','') || '/';
+      // show requested page
+      if (hash === '/') renderHome();
+      else if (hash === '/products') renderProducts();
+      else if (hash === '/login') renderLogin();
+      else if (hash === '/signup') renderSignup();
+      else if (hash === '/dashboard') renderDashboard();
+      else renderHome();
+    }
+
+    /* ---------- Pages ---------- */
+    function renderHome() {
+      appRoot.innerHTML = '';
+      const hero = el('section', { class:'hero' }, `
+        <div class="container">
+          <h1>Welcome to MensWear</h1>
+          <p>Discover the latest trends in men's fashion</p>
+        </div>
+      `);
+
+      const ctaWrap = el('div', { style:'text-align:center; margin-top:12px;' });
+      if (!state.user) {
+        const loginLink = el('a', { href:'#/login', class:'cta-button' }, 'Login to View More Products');
+        ctaWrap.appendChild(loginLink);
+      } else {
+        const viewBtn = el('a', { href:'#/products', class:'cta-button' }, 'View All Products');
+        ctaWrap.appendChild(viewBtn);
+      }
+
+      const featured = el('section', { class:'featured-products', style:'padding:2rem 0; margin-top:16px;' });
+      featured.appendChild(el('h2', {}, 'Our Products'));
+      const grid = el('div', { class:'products-grid' });
+
+      PRODUCTS.forEach(p => {
+        const item = el('div', { class:'product-item', style:'background:white;padding:1rem;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.05);' });
+        item.appendChild(el('h3', {}, p.name));
+        item.appendChild(el('p', { class:'price' }, '$' + p.price.toFixed(2)));
+        if (!state.user) {
+          item.appendChild(el('p', { class:'login-message' }, 'Login to add to cart'));
+        }
+        grid.appendChild(item);
+      });
+
+      appRoot.appendChild(hero);
+      appRoot.appendChild(ctaWrap);
+      appRoot.appendChild(featured);
+      featured.appendChild(grid);
+    }
+
+    function renderProducts() {
+      appRoot.innerHTML = '';
+      const h1 = el('h1', {}, 'Our Products');
+      appRoot.appendChild(h1);
+
+      if (!state.user) {
+        appRoot.appendChild(el('div', { class:'login-alert' }, 'Please login to add products to cart and wishlist'));
+      }
+
+      const grid = el('div', { class:'products-grid' });
+      PRODUCTS.forEach(product => {
+        const card = el('div', { class:'product-card' });
+        card.appendChild(el('div', { class:'product-image' }, `<img src="${product.image}" alt="${product.name}" />`));
+        const info = el('div', { class:'product-info' });
+        info.appendChild(el('h3', {}, product.name));
+        info.appendChild(el('p', { class:'price' }, '$' + product.price.toFixed(2)));
+
+        const actions = el('div', { class:'product-actions' });
+        const cartBtn = el('button', { class:'add-to-cart-btn', onclick: () => addToCart(product) }, 'Add to Cart');
+        if (!state.user) cartBtn.disabled = true;
+
+        const wishBtn = el('button', { class:'wishlist-btn ' + (isInWishlist(product.id) ? 'in' : ''), onclick: () => {
+          if (isInWishlist(product.id)) {
+            // find wishlist entry and remove
+            const entry = state.wishlist.find(i => i.id === product.id);
+            if (entry) removeFromWishlist(entry.wishId);
+          } else addToWishlist(product);
+          route();
+        } }, isInWishlist(product.id) ? '❤️' : '🤍');
+
+        actions.appendChild(cartBtn);
+        actions.appendChild(wishBtn);
+
+        info.appendChild(actions);
+
+        if (!state.user) info.appendChild(el('p', { class:'login-prompt' }, 'Login to add to cart'));
+
+        card.appendChild(info);
+        grid.appendChild(card);
+      });
+
+      appRoot.appendChild(grid);
+    }
+
+    function renderLogin() {
+      if (state.user) {
+        location.hash = '#/products';
+        return;
+      }
+      appRoot.innerHTML = '';
+      const container = el('div', { class:'auth-container' });
+      container.appendChild(el('div', { class:'auth-header', style:'text-align:center;margin-bottom:10px;' }, '<h1>MensWear</h1><h2>Login</h2>'));
+
+      const form = el('form');
+      const errorDiv = el('div', { class:'error', style:'display:none;' }, '');
+      form.appendChild(errorDiv);
+
+      const fg1 = el('div', { class:'form-group' });
+      fg1.appendChild(el('label', {}, 'Email'));
+      const emailInput = el('input', { type:'email', placeholder:'Enter your email', required:true });
+      fg1.appendChild(emailInput);
+      form.appendChild(fg1);
+
+      const fg2 = el('div', { class:'form-group' });
+      fg2.appendChild(el('label', {}, 'Password'));
+      const passInput = el('input', { type:'password', placeholder:'Enter your password', required:true });
+      fg2.appendChild(passInput);
+      form.appendChild(fg2);
+
+      const submit = el('button', { class:'auth-button', type:'submit' }, 'Login');
+      form.appendChild(submit);
+
+      const foot = el('div', { style:'text-align:center;margin-top:8px;' }, `Don't have an account? <a href="#/signup">Sign Up</a>`);
+      container.appendChild(form);
+      container.appendChild(foot);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorDiv.style.display = 'none';
+        const email = emailInput.value.trim();
+        const password = passInput.value;
+        if (!email || !password) {
+          errorDiv.innerText = 'Please fill in all fields';
+          errorDiv.style.display = 'block';
+          return;
+        }
+        const ok = login(email, password);
+        if (ok) location.hash = '#/products';
+        else {
+          errorDiv.innerText = 'Invalid credentials';
+          errorDiv.style.display = 'block';
+        }
+      });
+
+      appRoot.appendChild(container);
+    }
+
+    function renderSignup() {
+      if (state.user) { location.hash = '#/products'; return; }
+      appRoot.innerHTML = '';
+      const container = el('div', { class:'auth-container' });
+      container.appendChild(el('div', { class:'auth-header', style:'text-align:center;margin-bottom:10px;' }, '<h1>MensWear</h1><h2>Create Account</h2>'));
+
+      const form = el('form');
+      const errorDiv = el('div', { class:'error', style:'display:none;' }, '');
+      form.appendChild(errorDiv);
+
+      const fg1 = el('div', { class:'form-group' });
+      fg1.appendChild(el('label', {}, 'Email'));
+      const emailInput = el('input', { type:'email', placeholder:'Enter your email', required:true });
+      fg1.appendChild(emailInput);
+      form.appendChild(fg1);
+
+      const fg2 = el('div', { class:'form-group' });
+      fg2.appendChild(el('label', {}, 'Password'));
+      const passInput = el('input', { type:'password', placeholder:'Enter your password', required:true });
+      fg2.appendChild(passInput);
+      form.appendChild(fg2);
+
+      const submit = el('button', { class:'auth-button', type:'submit' }, 'Sign Up');
+      form.appendChild(submit);
+
+      const foot = el('div', { style:'text-align:center;margin-top:8px;' }, `Already have an account? <a href="#/login">Login</a>`);
+      container.appendChild(form);
+      container.appendChild(foot);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorDiv.style.display = 'none';
+        const email = emailInput.value.trim();
+        const password = passInput.value;
+        if (!email || !password) {
+          errorDiv.innerText = 'Please fill in all fields'; errorDiv.style.display = 'block'; return;
+        }
+        if (password.length < 6) { errorDiv.innerText = 'Password must be at least 6 characters'; errorDiv.style.display = 'block'; return; }
+        const ok = signup(email, password);
+        if (ok) location.hash = '#/products';
+        else { errorDiv.innerText = 'Error creating account'; errorDiv.style.display = 'block'; }
+      });
+
+      appRoot.appendChild(container);
+    }
+
+    let dashboardChart = null;
+    function renderDashboard() {
+      if (!state.user) { location.hash = '#/login'; return; }
+      appRoot.innerHTML = '';
+      appRoot.appendChild(el('h1', {}, 'Your Dashboard'));
+
+      // tabs
+      const tabsWrap = el('div', { class:'tabs' });
+      const cartTab = el('button', { class:'tab active', onclick: () => switchTab('cart') }, `Shopping Cart (${state.cart.length})`);
+      const wishTab = el('button', { class:'tab', onclick: () => switchTab('wishlist') }, `Wishlist (${state.wishlist.length})`);
+      tabsWrap.appendChild(cartTab); tabsWrap.appendChild(wishTab);
+      appRoot.appendChild(tabsWrap);
+
+      const content = el('div', { id:'dashboard-content' });
+      appRoot.appendChild(content);
+
+      // Chart container
+      const chartCard = el('div', { style:'margin-top:16px; background:white;padding:12px;border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.04);' });
+      chartCard.appendChild(el('h3', {}, 'Cart Summary'));
+      chartCard.appendChild(el('canvas', { id:'dashboardChart', width:400, height:160 }));
+      appRoot.appendChild(chartCard);
+
+      // Render default tab
+      function switchTab(tab) {
+        cartTab.className = 'tab' + (tab === 'cart' ? ' active' : '');
+        wishTab.className = 'tab' + (tab === 'wishlist' ? ' active' : '');
+        renderTabContent(tab);
+      }
+      function renderTabContent(tab) {
+        content.innerHTML = '';
+        if (tab === 'cart') {
+          if (!state.cart.length) {
+            content.appendChild(el('div', { class:'empty' }, '<h2>Your cart is empty</h2><p>Add some products to your cart!</p>'));
+          } else {
+            const list = el('div');
+            state.cart.forEach(item => {
+              const row = el('div', { class:'cart-item' });
+              row.appendChild(el('div', {}, `<div><strong>${item.name}</strong><div style="color:#666;font-size:0.9rem;">$${item.price.toFixed(2)}</div></div>`));
+              const actions = el('div');
+              const rm = el('button', { class:'remove-btn', onclick: () => { removeFromCart(item.cartItemId); } }, 'Remove');
+              actions.appendChild(rm);
+              row.appendChild(actions);
+              list.appendChild(row);
+            });
+            const subtotal = state.cart.reduce((t,i) => t + Number(i.price), 0);
+            const summary = el('div', { style:'margin-top:12px; background:#fafafa;padding:10px;border-radius:6px;' }, `<strong>Subtotal: $${subtotal.toFixed(2)}</strong>`);
+            const checkout = el('button', { class:'auth-button', onclick: () => alert('Checkout simulation: $' + subtotal.toFixed(2)) }, 'Proceed to Checkout');
+            content.appendChild(list);
+            content.appendChild(summary);
+            content.appendChild(el('div', { style:'margin-top:8px;' }, checkout));
+          }
+        } else {
+          // wishlist
+          if (!state.wishlist.length) {
+            content.appendChild(el('div', { class:'empty' }, '<h2>Your wishlist is empty</h2><p>Add some products to your wishlist!</p>'));
+          } else {
+            const list = el('div');
+            state.wishlist.forEach(item => {
+              const row = el('div', { class:'wishlist-item' });
+              row.appendChild(el('div', {}, `<div><strong>${item.name}</strong><div style="color:#666;font-size:0.9rem;">$${item.price.toFixed(2)}</div></div>`));
+              const actions = el('div');
+              const rm = el('button', { class:'remove-btn', onclick: () => { removeFromWishlist(item.wishId); } }, 'Remove');
+              const addCart = el('button', { class:'add-to-cart-btn', style:'margin-left:8px;', onclick: () => { addToCart(item); } }, 'Add to Cart');
+              actions.appendChild(rm); actions.appendChild(addCart);
+              row.appendChild(actions);
+              list.appendChild(row);
+            });
+            content.appendChild(list);
+          }
+        }
+      }
+      // init
+      switchTab('cart');
+
+      // Chart: show counts of each product in cart by name
+      setTimeout(() => { // ensure canvas is attached
+        const ctx = document.getElementById('dashboardChart').getContext('2d');
+        const counts = {};
+        state.cart.forEach(it => { counts[it.name] = (counts[it.name] || 0) + 1; });
+        const labels = Object.keys(counts).length ? Object.keys(counts) : ['No items'];
+        const values = Object.keys(counts).length ? Object.values(counts) : [1];
+
+        if (dashboardChart) dashboardChart.destroy();
+        dashboardChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Quantity',
+              data: values,
+              backgroundColor: undefined /* Let Chart.js pick default colors */
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }, 100);
+    }
+
+    /* ---------- Init ---------- */
+    window.addEventListener('hashchange', route);
+    renderNav();
+    route();
+
+    // expose small API to console for debugging
+    window.appState = state;
+    window.appAPI = { addToCart, addToWishlist, removeFromCart, removeFromWishlist, login, signup, logout };
+
+  </script>
+</body>
+</html>
